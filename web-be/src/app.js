@@ -3,7 +3,10 @@ const express = require("express");
 const app = express();
 const PORT = 3000;
 
-// test route
+const healthRoutes = require("./routes/healthRoutes");
+
+app.use("/api", healthRoutes);
+
 app.get("/", (req, res) => {
 	res.send("Backend server is running");
 });
